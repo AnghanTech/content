@@ -106,6 +106,18 @@ A related feature — **interest invokers** — can be used to show popovers on 
 - See our collection of [Popover API examples](https://mdn.github.io/dom-examples/popover-api/).
 - See our collection of [interest invoker examples](https://mdn.github.io/dom-examples/interest-invokers/).
 
+## Accessibility
+
+A popover is linked to its invoker by the `popovertarget` attribute, and that link is what makes the interaction legible to assistive technology. When the relationship is created this way, the browser sets up an implicit [`aria-details`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-details) relationship and an implicit [`aria-expanded`](/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) state between the invoker and the popover, so the open or closed state is announced without the page setting anything.
+
+For the same reason, the invoker does not need `aria-haspopup` or `aria-controls`. Those attributes describe a relationship by hand that `popovertarget` already establishes, and setting them can duplicate what the browser reports.
+
+Showing the popover also moves keyboard focus so that the popover comes next in the tab order, and closing it with <kbd>Esc</kbd> returns focus to the invoker. A popover does not need an ARIA role of its own; add a role only when the content genuinely has one, such as `dialog` for a popover that behaves like a dialog.
+
+Note that only the `popovertarget` attribute creates the implicit ARIA relationship. Opening a popover with the `source` option of {{domxref("HTMLElement.showPopover()")}} changes the focus order but leaves the ARIA relationship to be set by the page.
+
+See [Popover accessibility features](/en-US/docs/Web/API/Popover_API/Using#popover_accessibility_features) for the full description.
+
 ## Specifications
 
 {{Specifications}}
